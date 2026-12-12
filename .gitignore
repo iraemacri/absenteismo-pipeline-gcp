@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# ===== Projeto absenteismo =====
+# Dados brutos do case (confidenciais - não versionar)
+data/raw/
+*.xlsx
+*.csv
+
+# Credenciais GCP / Google
+credentials/

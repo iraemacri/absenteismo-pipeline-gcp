@@ -5,7 +5,8 @@ Princípio da camada bruta: os dados entram EXATAMENTE como vieram, todos como t
 Nenhuma limpeza acontece aqui — toda a regra de tratamento fica nas queries SQL
 (sql/01_tratamento), onde é rastreável e auditável.
 
-Cada tabela recebe duas colunas de controle:
+Cada tabela recebe três colunas de controle:
+  - _linha_origem:   posição da linha no arquivo
   - _arquivo_origem: nome do arquivo lido
   - _carregado_em:   data/hora da carga (UTC)
 
@@ -64,6 +65,8 @@ def ler_como_texto(caminho: Path) -> pd.DataFrame:
         df = pd.read_excel(caminho, dtype=str, keep_default_na=False)
 
     df.columns = [c.strip().lower() for c in df.columns]
+    # número da linha no arquivo: permite desempates determinísticos no tratamento (ex.: IDs duplicados)
+    df["_linha_origem"] = [str(i) for i in range(1, len(df) + 1)]
     df["_arquivo_origem"] = caminho.name
     df["_carregado_em"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     return df

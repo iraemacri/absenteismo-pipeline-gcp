@@ -1,5 +1,11 @@
 # Pipeline de Absenteísmo — Python + BigQuery + Data Studio + Reverse ETL
 
+> **Sobre este projeto:** laboratório construído a partir de um case técnico de engenharia de dados.
+> Os dados são **fictícios** e contêm imperfeições intencionais (formatos inconsistentes, IDs duplicados,
+> cadastros incompletos), tratadas e documentadas em [docs/premissas.md](docs/premissas.md).
+> Os arquivos de entrada não são versionados. O pipeline é idempotente e está preparado para
+> execução diária — basta substituir os arquivos em `dados/brutos/` e reexecutar.
+
 Solução de ponta a ponta para o controle de absenteísmo do time de operações:
 separa faltas injustificadas de abonadas, calcula a perda de DSR e o impacto na folha,
 evidencia o padrão de "emenda" de fim de semana e devolve a ação disciplinar recomendada
@@ -218,3 +224,10 @@ revisada às segundas). Próximos passos para operar de forma contínua:
 - **Testes de dados:** migrar as regras para dbt ou Dataform, com testes de unicidade, nulos e valores aceitos.
 - **Alertas:** notificar o RH quando surgirem novas inconsistências (ID duplicado, salário ausente, batida após desligamento).
 - **Credenciais:** substituir a chave JSON por Workload Identity em ambiente gerenciado.
+
+---
+
+## 8. Uso de IA
+
+Utilizei IA como assistente na escrita de código e documentação. Decisões de negócio, premissas,
+validações e o painel foram conduzidos por mim, e revisei todo o código.

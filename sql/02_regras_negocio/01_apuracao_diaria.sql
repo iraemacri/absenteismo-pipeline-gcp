@@ -23,6 +23,9 @@ SELECT
   c.departamento,
   c.cargo,
   c.id_gestor,
+  -- mesmo nome de campo do resumo_colaborador: permite que o filtro de gestor
+  -- do painel atue sobre as duas tabelas (premissa 9: gestor nulo ou desligado)
+  COALESCE(g.nome, 'Sem gestor ativo') AS nome_gestor,
   d.data_registro,
   d.semana_inicio,
   CASE d.dia_semana_num
@@ -59,4 +62,5 @@ SELECT
   END AS horas_faltadas_injustificadas
 
 FROM dia AS d
-JOIN `tratamento.colaboradores` AS c USING (id_colaborador);
+JOIN `tratamento.colaboradores` AS c USING (id_colaborador)
+LEFT JOIN `tratamento.colaboradores` AS g ON g.id_colaborador = c.id_gestor;
